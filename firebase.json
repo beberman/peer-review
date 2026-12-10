@@ -42,7 +42,7 @@
           "*.local"
       ],
         "predeploy": [],
-        "runtime": "nodejs20",
+        "runtime": "nodejs22",
         "source": "functions",
         "timeoutSeconds": 60,
         "memory": "256MB",
