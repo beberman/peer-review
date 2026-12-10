@@ -82,3 +82,13 @@ export async function submitSurvey(userID, ratings) {
     throw error;
   }
 }
+
+// GET the list of team numbers found in the Students sheet
+export async function getTeams() {
+  const response = await fetch(`${BASE_URL}/teams`);
+  if (!response.ok) {
+    throw new Error('Failed to get teams');
+  }
+  const data = await response.json();
+  return data.teams || [];
+}

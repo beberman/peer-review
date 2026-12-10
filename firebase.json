@@ -20,6 +20,10 @@
         "function": "questions"
       },
       {
+        "source": "/api/teams",
+        "function": "teams"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

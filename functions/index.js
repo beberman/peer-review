@@ -29,7 +29,7 @@ initializeConfigVariables()
 		Logger.error(error, { structuredData: true });
 	});
 
-const { validate, questions, submit } = require('./wrapper');
+const { validate, questions, submit, teams } = require('./wrapper');
 
 exports.helloWorld = onRequest((req, res) => {
 	Logger.debug('Hello world received a request', { structuredData: true });
@@ -77,5 +77,16 @@ exports.submit = onRequest(async (req, res) => {
     return res
       .status(500)
       .json({ success: false, message: 'Server Error submitting answers' });
+  }
+});
+
+exports.teams = onRequest(async (req, res) => {
+  try {
+    const response = await teams();
+    return handleResponse(res, response);
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ success: false, message: 'Server Error getting teams' });
   }
 });

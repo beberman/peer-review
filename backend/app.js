@@ -10,6 +10,7 @@ const {
   checkStudent,
   getStudent,
   getTeam,
+  getTeams,
   completed,
   getQuestions,
   saveRatings,
@@ -30,6 +31,14 @@ app.use(injectLogger);
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ success: false, message: 'Internal Server Error' });
+});
+
+app.get('/api/teams', async (req, res) => {
+  try {
+    res.json({ success: true, teams: await getTeams() });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Error fetching teams' });
+  }
 });
 
 app.post('/api/validate', async (req, res) => {
@@ -103,7 +112,7 @@ app.post('/api/submit', async (req, res) => {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
 
-    if (student.Email != decoded.email || student.Team != decoded.teamNumber) {
+    if (String(student.Email || '').trim().toLowerCase() != String(decoded.email || '').toLowerCase() || student.Team != decoded.teamNumber) {
       Logger.debug('invalid team or email');
       Logger.debug('Email', student.Email, decoded.email);
       Logger.debug('Team', student.Team, decoded.teamNumber);

@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getTeams } from '../api/api';
 
 function LandingPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [teamNumber, setTeamNumber] = useState('');
-  const numberTeams = 8;
+  const [teams, setTeams] = useState([]);
+  const [teamsError, setTeamsError] = useState(false);
 
-  const teams = Array.from({ length: numberTeams }, (_, i) => i + 1).map(
-    (teamNumber) => ({
-      id: teamNumber,
-      name: `Team ${teamNumber}`,
-    })
-  );
+  useEffect(() => {
+    getTeams()
+      .then((list) => setTeams(list.map((id) => ({ id, name: `Team ${id}` }))))
+      .catch(() => setTeamsError(true));
+  }, []);
 
   const handleSubmit = () => {
     if (!email || !teamNumber) {
@@ -61,7 +62,9 @@ function LandingPage() {
                   value={teamNumber}
                   onChange={(e) => setTeamNumber(e.target.value)}
                 >
-                  <option value="">Choose a team...</option>
+                  <option value="">
+                    {teamsError ? 'Could not load teams - refresh' : 'Choose a team...'}
+                  </option>
                   {teams.map((team) => (
                     <option key={team.id} value={team.id}>
                       {team.name}

@@ -5,6 +5,7 @@ const {
   checkStudent,
   getStudent,
   getTeam,
+  getTeams,
   completed,
   getQuestions,
   saveRatings,
@@ -63,6 +64,19 @@ async function validate(teamNumber, email) {
   }
 }
 
+async function teams() {
+  try {
+    const teams = await getTeams();
+    return { code: 200, response: { success: true, teams } };
+  } catch (error) {
+    Logger.error('Problem fetching teams', error);
+    return {
+      code: 500,
+      response: { success: false, message: 'Error fetching teams' },
+    };
+  }
+}
+
 async function questions() {
   try {
     Logger.debug('fetching questions');
@@ -109,7 +123,7 @@ async function submit(headers, userID, ratings) {
       const jwtSecret = getConfigVariable('jwtSecret');
     const decoded = jwt.verify(token, jwtSecret);
     Logger.debug('checking decoded', decoded);
-    if (student.Email != decoded.email || student.Team != decoded.teamNumber) {
+    if (String(student.Email || '').trim().toLowerCase() != String(decoded.email || '').toLowerCase() || student.Team != decoded.teamNumber) {
       Logger.debug('invalid team or email');
       Logger.debug('Email', student.Email, decoded.email);
       Logger.debug('Team', student.Team, decoded.teamNumber);
@@ -144,4 +158,5 @@ module.exports = {
   validate,
   questions,
   submit,
+  teams,
 };

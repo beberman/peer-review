@@ -22,7 +22,7 @@ function Survey() {
     if (!email || !teamNumber || members.length === 0) {
       navigate('/');
     } else {
-      const foundUser = members.find((member) => member.Email === email);
+      const foundUser = members.find((member) => (member.Email || '').trim().toLowerCase() === email.toLowerCase());
       if (foundUser) {
         const self = {
           UserID: foundUser.UserID,
@@ -31,7 +31,7 @@ function Survey() {
           Team: teamNumber,
         };
         setSelf(self);
-        const otherMembers = members.filter((member) => member.Email !== email);
+        const otherMembers = members.filter((member) => (member.Email || '').trim().toLowerCase() !== email.toLowerCase());
         const mList = [self, ...otherMembers];
         setMemberList(mList);
       } else {

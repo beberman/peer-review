@@ -4,7 +4,7 @@ const Logger = require('firebase-functions/logger');
 // Load service account credentials and id
 const {initializeConfigVariables, getConfigVariable} = require('./config');
 
-const StudentData = 'Students!A1:D36';
+const StudentData = 'Students';
 const QuestionData = 'Questions!A1:C7';
 const ReviewData = 'Reviews!A1:D1000';
 const CommentData = 'Comments!A1:D500';
@@ -67,7 +67,7 @@ async function checkStudent(email, teamid) {
   const teamidStr = teamid.toString();
 
   const result = data.find((obj) => {
-    return obj.Email.toLowerCase() === emailLowerCase && obj.Team === teamidStr;
+    return String(obj.Email || '').trim().toLowerCase() === emailLowerCase && obj.Team === teamidStr;
   });
 
   if (result) {
@@ -78,6 +78,16 @@ async function checkStudent(email, teamid) {
   } else {
     return undefined;
   }
+}
+
+async function getTeams() {
+  const data = await getStudents();
+  const teams = new Set();
+  data.forEach((obj) => {
+    const t = String(obj.Team || '').trim();
+    if (t) teams.add(t);
+  });
+  return [...teams].sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
 }
 
 async function getStudent(userID) {
@@ -227,6 +237,7 @@ module.exports = {
   getStudents,
   getStudent,
   getTeam,
+  getTeams,
   checkStudent,
   getQuestions,
   getReviews,
