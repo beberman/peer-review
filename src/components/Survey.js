@@ -57,6 +57,9 @@ function Survey() {
     try {
       const response = await submitSurvey(self.UserID, payload);
       if (response.status === 'success') {
+        if (response.alreadySubmitted) {
+          alert('You have already submitted your reviews');
+        }
         navigate('/done');
       } else {
         setError('Failed to submit survey');

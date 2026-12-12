@@ -17,7 +17,6 @@ async function getSheetsAPI () {
         const credentials = getConfigVariable('credentials');
 
         Logger.debug('spreadsheetId: ', spreadsheetId);
-        Logger.debug('credentials: ', credentials);
 
         const auth = new google.auth.GoogleAuth({
             credentials,
@@ -25,9 +24,7 @@ async function getSheetsAPI () {
                 'https://www.googleapis.com/auth/spreadsheets', // Full access to Sheets
             ],
         });
-    
-        Logger.debug('authorization: ', auth);
-        
+
         const sheets = google.sheets({ version: 'v4', auth });
         return {sheets, spreadsheetId};
     } catch (error) {
@@ -148,15 +145,11 @@ async function saveRatings(userId, ratings) {
     const existingReviews = await getReviews(userId);
     const existingComments = await getComments(userId);
 
-    if (!emptyArray(existingReviews)) {
-      Logger.debug('User has already submitted reviews');
-      return { status: 'error', message: 'User has already submitted reviews' };
-    }
-    if (!emptyArray(existingComments)) {
-      Logger.debug('User has already submitted comments');
+    if (!emptyArray(existingReviews) || !emptyArray(existingComments)) {
+      Logger.debug('User has already submitted reviews/comments');
       return {
-        status: 'error',
-        message: 'User has already submitted comments',
+        status: 'already_submitted',
+        message: 'You have already submitted your reviews',
       };
     }
 

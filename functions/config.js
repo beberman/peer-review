@@ -69,9 +69,8 @@ async function initializeConfigVariables () {
 				jwtSecret,
 			};
 
-			Logger.debug('Credentials: ' + JSON.stringify(configVariables.credentials));
+			Logger.debug('Config variables loaded');
 			Logger.debug('spreadsheetId: ' + configVariables.spreadsheetId);
-			Logger.debug('jwtSecret: ' + configVariables.jwtSecret);
 		})()
 		.catch((error) => {
 			Logger.error('Error initializing config variables: ' + error.message);

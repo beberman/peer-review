@@ -140,6 +140,15 @@ async function submit(headers, userID, ratings) {
         code: 200,
         response: { success: true, message: 'Ratings saved successfully' },
       };
+    } else if (result.status == 'already_submitted') {
+      return {
+        code: 200,
+        response: {
+          success: true,
+          alreadySubmitted: true,
+          message: result.message,
+        },
+      };
     } else {
       return {
         code: 500,
@@ -147,6 +156,7 @@ async function submit(headers, userID, ratings) {
       };
     }
   } catch (error) {
+    Logger.error('Server error saving ratings', error);
     return {
       code: 500,
       response: { success: false, message: 'Server Error saving ratings' },

@@ -68,9 +68,11 @@ export async function submitSurvey(userID, ratings) {
       body: JSON.stringify({ userID, ratings }),
     });
     if (response.ok) {
+      const data = await response.json();
       const result = {
         status: 'success',
-        message: 'Survey submitted',
+        alreadySubmitted: Boolean(data.alreadySubmitted),
+        message: data.message || 'Survey submitted',
       };
       return result;
     } else {
